@@ -840,11 +840,10 @@ void main() {
       ['shed-id-1', 'shed-id-1'],
       reason: 'Try again resumed the SAME request',
     );
-    expect(
-      feed.replays,
-      [false, true],
-      reason: 'a new create first; Try again goes as a HELD replay (P11)',
-    );
+    expect(feed.replays, [
+      false,
+      true,
+    ], reason: 'a new create first; Try again goes as a HELD replay (P11)');
     expect(find.byType(LaneScreen), findsOneWidget);
   });
 
@@ -992,11 +991,10 @@ void main() {
       [for (final r in feed.requests) r.requestId],
       ['shed-id-1', 'shed-id-2'],
     );
-    expect(
-      feed.replays,
-      [false, false],
-      reason: 'a definite answer ended the id: Try again is a NEW create',
-    );
+    expect(feed.replays, [
+      false,
+      false,
+    ], reason: 'a definite answer ended the id: Try again is a NEW create');
     expect(find.byType(LaneScreen), findsOneWidget);
   });
 

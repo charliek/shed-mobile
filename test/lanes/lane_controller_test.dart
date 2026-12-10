@@ -123,11 +123,9 @@ void main() {
       rig.bridge.onSnapshot = (_) => _snap(stale: 'reconnecting');
       await rig.controller.open();
       await pumpEventQueue();
-      expect(
-        rig.bridge.crazeOpened,
-        ['sess-1'],
-        reason: 'stale is a silent resume in progress, not a re-open',
-      );
+      expect(rig.bridge.crazeOpened, [
+        'sess-1',
+      ], reason: 'stale is a silent resume in progress, not a re-open');
       expect(rig.delays, isEmpty);
 
       // An end that says nothing of the SESSION (its transport gave up): a
@@ -191,11 +189,10 @@ void main() {
       gate.complete();
       await opening;
       await pumpEventQueue();
-      expect(
-        rig.bridge.crazeOpened,
-        ['sess-1', 'sess-1'],
-        reason: 'the handle through the retired source moved to epoch 2',
-      );
+      expect(rig.bridge.crazeOpened, [
+        'sess-1',
+        'sess-1',
+      ], reason: 'the handle through the retired source moved to epoch 2');
       expect(rig.bridge.handles.first.closed, isTrue);
       expect(rig.controller.isOpen, isTrue);
     });
@@ -214,19 +211,16 @@ void main() {
       await rig.crazeSource(null);
       expect(first.closed, isTrue, reason: 'lane_close ran; the drop is held');
       await rig.crazeSource(2);
-      expect(
-        rig.bridge.crazeOpened,
-        ['sess-1'],
-        reason: 'nothing opens while the old handle is still being dropped',
-      );
+      expect(rig.bridge.crazeOpened, [
+        'sess-1',
+      ], reason: 'nothing opens while the old handle is still being dropped');
 
       first.holdCancel!.complete();
       await pumpEventQueue();
-      expect(
-        rig.bridge.crazeOpened,
-        ['sess-1', 'sess-1'],
-        reason: 'the drop landed on a live replacement: open through it now',
-      );
+      expect(rig.bridge.crazeOpened, [
+        'sess-1',
+        'sess-1',
+      ], reason: 'the drop landed on a live replacement: open through it now');
       expect(rig.controller.isOpen, isTrue);
       expect(rig.controller.state.retrying, isFalse);
       expect(rig.delays, isEmpty);
@@ -256,11 +250,10 @@ void main() {
       rig.bridge.onSnapshot = (_) => _snap();
       rig.releaseDelay();
       await pumpEventQueue();
-      expect(
-        rig.bridge.crazeOpened,
-        ['sess-1', 'sess-1'],
-        reason: 'the ended ladder re-opens it, through the live source',
-      );
+      expect(rig.bridge.crazeOpened, [
+        'sess-1',
+        'sess-1',
+      ], reason: 'the ended ladder re-opens it, through the live source');
       expect(rig.controller.isOpen, isTrue);
     });
 
@@ -1811,11 +1804,9 @@ void main() {
         'low',
         displayedModel: 'grok-4.6',
       );
-      expect(
-        rig.controller.state.settingMarks,
-        {effort.key: const RowRefused(staleModelText)},
-        reason: 'craze\'s stale_model, on the option\'s own row',
-      );
+      expect(rig.controller.state.settingMarks, {
+        effort.key: const RowRefused(staleModelText),
+      }, reason: 'craze\'s stale_model, on the option\'s own row');
       expect(rig.controller.state.composerError, isNull);
       expect(rig.controller.state.error, isNull);
 

@@ -200,11 +200,9 @@ void main() {
         _hostSeven,
       );
 
-      expect(
-        await stamps.toList(),
-        [_stampSeven],
-        reason: 'only the authoritative state produced a stamp',
-      );
+      expect(await stamps.toList(), [
+        _stampSeven,
+      ], reason: 'only the authoritative state produced a stamp');
     });
 
     test('emits null once the row is really gone, and dedupes repeats', () async {
@@ -301,11 +299,9 @@ void main() {
         ),
         reason: 'the roost row has no lane',
       );
-      expect(
-        source.crazeOpened,
-        [id],
-        reason: 'and the craze row its craze lane, through the source',
-      );
+      expect(source.crazeOpened, [
+        id,
+      ], reason: 'and the craze row its craze lane, through the source');
     });
 
     test('a craze lane reconciles only against a LIVE craze feed', () async {

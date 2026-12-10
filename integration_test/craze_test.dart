@@ -1337,14 +1337,10 @@ void main() {
       expect(draft.phase, CrazePhase.unknown);
       expect(_textAt('craze-create-unknown'), outcomeUnknownNote);
       expect(_primaryLabel(tester), 'Try again');
-      expect(
-        rig.creates.sublist(before),
-        [
-          (requestId: held, title: null, dropped: true),
-          (requestId: held, title: null, dropped: true),
-        ],
-        reason: 'shed-craze\'s own retry, under the same id',
-      );
+      expect(rig.creates.sublist(before), [
+        (requestId: held, title: null, dropped: true),
+        (requestId: held, title: null, dropped: true),
+      ], reason: 'shed-craze\'s own retry, under the same id');
 
       await _press(tester); // Try again
       await _until(
@@ -1641,15 +1637,11 @@ void main() {
         () => find.byType(LaneScreen).evaluate().isNotEmpty,
         what: 'the session the first attempt started, opened',
       );
-      expect(
-        rig.creates.sublist(before),
-        [
-          (requestId: held, title: 'Held name', dropped: true),
-          (requestId: held, title: 'Held name', dropped: true),
-          (requestId: held, title: 'Held name', dropped: false),
-        ],
-        reason: 'the same id AND the same title, every time',
-      );
+      expect(rig.creates.sublist(before), [
+        (requestId: held, title: 'Held name', dropped: true),
+        (requestId: held, title: 'Held name', dropped: true),
+        (requestId: held, title: 'Held name', dropped: false),
+      ], reason: 'the same id AND the same title, every time');
       final made = screen.container
           .read(crazeDraftProvider(_local.name))
           .lastCreated!;
@@ -1847,11 +1839,9 @@ void main() {
           what: 'the resumed session\'s transcript',
           timeout: const Duration(seconds: 75),
         );
-        expect(
-          rig.reopens.sublist(sent),
-          [_savedId],
-          reason: 'one reopen; the refused press sent nothing',
-        );
+        expect(rig.reopens.sublist(sent), [
+          _savedId,
+        ], reason: 'one reopen; the refused press sent nothing');
         final host = tester.widget<LaneScreen>(find.byType(LaneScreen)).slug;
         expect(rig.reopenReplies.last.hostId, host);
         expect(rig.reopenReplies.last.joined, isFalse, reason: 'started');

@@ -77,11 +77,10 @@ void main() {
         BridgeRoostUpdate.snapshot(sessions: [_row('2'), _row('3')]),
       );
 
-      expect(
-        after.sessions.map((s) => s.slug),
-        ['2', '3'],
-        reason: 'a tab roost no longer lists must not survive the snapshot',
-      );
+      expect(after.sessions.map((s) => s.slug), [
+        '2',
+        '3',
+      ], reason: 'a tab roost no longer lists must not survive the snapshot');
       expect(after.reachable, isTrue);
       expect(after.connectedOnce, isTrue);
       expect(after.detail, isNull, reason: 'a snapshot clears the last reason');
