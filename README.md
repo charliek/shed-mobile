@@ -32,7 +32,7 @@ make check          # pub get + format check + analyze + test (the CI gate)
 flutter run -d macos          # or: -d linux
 ```
 
-Requires Flutter 3.44.2 (Dart 3.12).
+Requires Flutter 3.47.8 (Dart 3.13), pinned in `.mise.toml`: `mise install` gets it.
 
 **Rust toolchain required.** The client core is Rust, so builds now need
 [rustup](https://rustup.rs/). The exact version is pinned in

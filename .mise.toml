@@ -1,0 +1,6 @@
+# Flutter for the app, locally and in CI. `mise install` puts this version on
+# PATH; CI (ci.yml, release-android.yml) installs the same version through
+# jdx/mise-action, and the Makefile reads it from here. Change it here and
+# nowhere else.
+[tools]
+flutter = "3.47.8"

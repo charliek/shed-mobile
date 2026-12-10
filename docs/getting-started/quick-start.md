@@ -4,7 +4,7 @@
 
 | Requirement | Notes |
 |---|---|
-| Flutter 3.44.2 (Dart 3.12) | Pinned; matches CI. |
+| Flutter 3.47.8 (Dart 3.13) | Pinned in `.mise.toml` (`mise install`); CI installs the same version. |
 | A reachable shed server | shed v0.7+, `auth.mode: secure`, `auth.ssh.mode: enforce`. |
 | A trusted SSH key | Desktop reuses `~/.ssh/id_ed25519`; mobile generates one in-app (see [Android](../platforms/android.md)). |
 
