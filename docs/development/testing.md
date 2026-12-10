@@ -17,8 +17,9 @@ TypeScript logic translates its test tables case-for-case.
 
 `make check` runs `dart format` from whatever Flutter is on `PATH`. CI uses the
 version pinned in `.mise.toml` (Flutter 3.47.8 / Dart 3.13); `mise install`
-installs that same SDK, and with mise activated in your shell it is the one on
-`PATH` here. A different SDK can disagree with CI about
+installs that same SDK, and with mise activated in your shell (for example
+`eval "$(mise activate zsh)"` in `~/.zshrc`) it is the one on `PATH` here.
+Without activation, prefix the commands below with `mise exec --`. A different SDK can disagree with CI about
 whether a trailing collection argument collapses onto the `expect(` line, in
 both directions: a file it formats can be **rejected by CI** (what `0061064` had
 to go back and fix), and it can want to rewrite files CI accepts. So format with
