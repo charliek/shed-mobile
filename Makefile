@@ -1,9 +1,9 @@
 .PHONY: get fmt check check-lock analyze test cargo-test build-macos build-linux icons docs docs-serve frb-gen test-integration-linux
 
-# The CI Flutter pin (.github/workflows/ci.yml). `test-integration-linux` warns
-# when the local SDK differs, because that gap is where an integration harness
-# passes locally and fails on the PR.
-CI_FLUTTER_VERSION := 3.44.2
+# The Flutter pin, read from .mise.toml (CI installs it from there too).
+# `test-integration-linux` warns when the local SDK differs, because that gap
+# is where an integration harness passes locally and fails on the PR.
+CI_FLUTTER_VERSION := $(shell sed -n 's/^flutter *= *"\(.*\)"/\1/p' .mise.toml)
 
 get:
 	flutter pub get

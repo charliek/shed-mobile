@@ -38,7 +38,7 @@ It launches `flutter` **from PATH** and passes the process environment through t
 the app, which is the hook for both of the things a Linux drive usually wants:
 
 ```bash
-PATH="$HOME/apps/flutter-3.44.2/bin:$PATH" \        # CI's pin; the default here is 3.47.2
+PATH="$(dirname "$(mise which flutter)"):$PATH" \   # CI's pin, from .mise.toml
 DISPLAY=:77 \                                        # your own Xvfb, not the owner's desktop
 ROOST_SESSION_INSTALL_BIN=/path/to/roost-session \   # the bootstrap ladder's first rung
   .claude/skills/drive-shed-mobile/scripts/launch-and-connect.sh linux my-instance

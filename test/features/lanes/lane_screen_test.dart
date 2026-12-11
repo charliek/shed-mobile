@@ -1726,17 +1726,13 @@ void main() {
         find.byKey(const ValueKey('lane-setting-config:effort-medium')),
       );
       await _settle(tester);
-      expect(
-        rig.source.sets,
-        [
-          const BridgeLaneSettingChange.config(
-            id: 'effort',
-            value: 'low',
-            forModel: 'grok-4.6',
-          ),
-        ],
-        reason: 'one change, bound to the model this sheet drew (A13)',
-      );
+      expect(rig.source.sets, [
+        const BridgeLaneSettingChange.config(
+          id: 'effort',
+          value: 'low',
+          forModel: 'grok-4.6',
+        ),
+      ], reason: 'one change, bound to the model this sheet drew (A13)');
 
       // craze's delta, ahead of its answer.
       rig.bump(
